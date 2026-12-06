@@ -1,16 +1,13 @@
 # G1Nav: Humanoid Locomotion RL with Hierarchical Target Navigation (Unitree G1, MuJoCo / MJX)
 
-A PPO walking policy trained from scratch, driven by a hierarchical target-navigation layer:
-a slow target-selection stage and a fast learned locomotion policy. A simulated Unitree G1 humanoid receives an English instruction such as
-*"go to the red cube"*, a target is selected once, a Navigator turns the target position into
-a velocity command, and a PPO policy trained from scratch outputs **29 lower-body PD joint
-targets at 50 Hz** until the robot stops next to the object. Only the locomotion policy is
-learned. **In the recorded demos the target is chosen by keyword matching against the
-simulator's object labels and its position is read from the simulator (ground truth); the
-GR00T N1.6 Eagle vision-language encoder runs on the ego frame, but its output is only
-logged and does not affect the target.** The question this repository answers is therefore
-the control half: can one velocity-conditioned walking policy, trained once with RL, be
-driven by a simple Navigator to reach instructed targets in closed loop, physics only?
+I trained a velocity-conditioned PPO walking policy for the Unitree G1 in MuJoCo/MJX and coupled it to a navigator.
+An instruction selects an object by its simulator label. The navigator uses the object’s simulated position to issue
+velocity commands, and the learned policy controls the humanoid at 50 Hz.
+
+In a CPU replay of three seeded scenes, the G1 stayed upright and stopped **0.39, 0.41 and 0.54 m** from the requested
+objects, all inside the 0.55 m stopping radius. These runs test closed-loop locomotion in simulation using known target
+positions. The vision-language encoder was logged separately and had no role in choosing a target.
+[Per-scene measurements](results/demo_rerun_cpu/episodes.json) · [Walking checkpoint sweep](results/walk_sweep_cpu/walk_sweep.json)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange.svg)](LICENSE)
 
