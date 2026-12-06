@@ -15,6 +15,13 @@ def main():
         assert upright_walking == (row["verdict"] == "WALKS")
         print(row["step"], round(rewards[row["step"]], 3), row["fwd_vel"],
               row["min_z"], row["verdict"])
+    speed_only = [row for row in sweep if row["fwd_vel"] > 0.3]
+    speed_and_height = [row for row in speed_only if row["min_z"] > 0.4]
+    print(f"Checkpoints passing speed alone: {len(speed_only)}/{len(sweep)}")
+    print(f"Checkpoints also passing minimum height: {len(speed_and_height)}/{len(sweep)}")
+    print("Fast falling checkpoints (steps):",
+          [row["step"] for row in speed_only if row["verdict"] == "FALLS"])
+
     walks = [row for row in sweep if row["verdict"] == "WALKS"]
     print("max-return walker:", max(walks, key=lambda r: rewards[r["step"]])["step"])
     print("fastest walker:", max(walks, key=lambda r: r["fwd_vel"])["step"])

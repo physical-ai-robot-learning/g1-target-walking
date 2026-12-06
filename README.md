@@ -13,6 +13,8 @@ Orange-cylinder episode in simulation. A keyword rule selects the object and the
 - **Observation parity during turns.** I compared the 103 policy inputs in the navigation scene with the training environment. Restoring the saved normalizer recovered straight walking. Matching the gravity vector in the pelvis IMU frame addressed the remaining failure on turns. These intermediate diagnoses come from my engineering record. [Engineering log](report/archive/report.md)
 - **A closed-loop arrival test.** I connected the policy to a turn-and-approach controller and reran three seeded scenes on CPU. The G1 settled upright at 0.39, 0.41 and 0.54 m against a 0.55 m stopping radius. The target’s location came from the simulator. [Per-scene records](results/demo_rerun_cpu/episodes.json) · [Environment and PPO attribution](#attribution)
 
+Across all 16 saved policies, 14 passed the 0.30 m/s forward-speed criterion. Two of those fell, leaving 12 that also kept the torso above 0.40 m. The speed-only rule counted both the untrained policy and the 20.64-million-step policy as walkers. [Run the threshold comparison](report/reproduce_tables.py) · [Raw checkpoint records](results/walk_sweep_cpu/walk_sweep.json)
+
 ## Reading guide
 
 [Pipeline](#pipeline) · [Result and status](#result-and-status) · [Results](#results) · [Current vs superseded](#current-vs-superseded) · [Design intuition (optional)](#design-intuition-optional)

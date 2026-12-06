@@ -114,6 +114,8 @@ All subsequent checkpoints meet the criterion. Among the twelve that walk, the h
 
 These comparisons share one training lineage, one fixed forward command and one raw rollout per checkpoint. The twelve passing snapshots do not form twelve independent training seeds. Nor does their straight-line ranking predict their ranking on a generated scene with alternating turns and stops. The latter would require evaluating the same candidate checkpoints on matched navigation scenes.
 
+The role of the height check can be measured over the complete archive. Fourteen of the sixteen checkpoints passed the forward-speed threshold of 0.30 m/s. Only twelve also stayed above the minimum torso height of 0.40 m. The speed-only rule would have admitted the untrained controller and the checkpoint at 20.64 million steps, both logged as falls. This count describes the sixteen fixed-command CPU replays; it does not estimate fall risk across new scenes or random seeds. [5, 11]
+
 ## Replication across rollout windows and scene endpoints
 
 The final five-second CPU rollout travels a net 2.59 m at an average local forward speed of 0.52 m/s, about 87% of its command. In the independently archived four-second training-time test, mean speed is 0.519 m/s, net displacement is 2.066 m and minimum torso height is 0.745 m. Its world-axis displacement components are −1.503 and −1.417 m. Their Euclidean magnitude reproduces the reported horizontal travel. The signs reflect the start heading. Interpreting either component alone as forward tracking would reverse the qualitative result. Agreement across windows is a consistency check on this checkpoint. [5, 10]
