@@ -1,20 +1,23 @@
 # Walking to a named object on the Unitree G1
 
-I trained a velocity-conditioned walking policy in MuJoCo/MJX, then coupled it to a navigator that turns, approaches a target and stops. In CPU replays of three seeded scenes, the humanoid stopped upright **0.39, 0.41 and 0.54 m** from the named object. The stopping radius was 0.55 m. [Paper on velocity tracking and upright arrival (PDF)](report/report_en.pdf) · [Per-scene results](results/demo_rerun_cpu/episodes.json)
+I trained a G1 walking policy with MuJoCo Playground’s PPO recipe and wrote a navigator that turns known target coordinates into velocity commands. A policy could move forward while falling, so I replayed all 16 checkpoints outside the automatic-reset wrapper and measured both speed and minimum torso height. [Velocity tracking and upright arrival (PDF)](report/report_en.pdf) · [Raw CPU checkpoint sweep](results/walk_sweep_cpu/walk_sweep.json)
 
 ![Simulated G1 turning and approaching the orange cylinder, with external and ego views](media/seed0_go-to-the-orange-cylinder.gif)
 
 Orange-cylinder episode in simulation. A keyword rule selects the object and the simulator supplies its position. The ego view was recorded alongside the external camera. [All three recordings](media/README.md)
+
+<a id="research-progression"></a>
+## What I implemented and tested
+
+- **An evaluation that retains falls.** Under the same 0.60 m/s command, a falling checkpoint averaged 0.412 m/s. The first upright walker averaged 0.323 m/s. Speed alone would select the fallen policy. [Checkpoint measurements](results/walk_sweep_cpu/walk_sweep.json) · [Reproduce the comparison](report/reproduce_tables.py)
+- **Observation parity during turns.** I compared the 103 policy inputs in the navigation scene with the training environment. Restoring the saved normalizer recovered straight walking. Matching the gravity vector in the pelvis IMU frame addressed the remaining failure on turns. These intermediate diagnoses come from my engineering record. [Engineering log](report/archive/report.md)
+- **A closed-loop arrival test.** I connected the policy to a turn-and-approach controller and reran three seeded scenes on CPU. The G1 settled upright at 0.39, 0.41 and 0.54 m against a 0.55 m stopping radius. The target’s location came from the simulator. [Per-scene records](results/demo_rerun_cpu/episodes.json) · [Environment and PPO attribution](#attribution)
 
 ## Reading guide
 
 [Pipeline](#pipeline) · [Result and status](#result-and-status) · [Results](#results) · [Current vs superseded](#current-vs-superseded) · [Design intuition (optional)](#design-intuition-optional)
 
 [Attribution](#attribution) · [What is in this repository](#what-is-in-this-repository) · [Code availability](#code-availability) · [License and citation](#license-and-citation)
-
-## Research progression
-
-The engineering sequence started with a velocity-conditioned gait and continued through a raw-physics checkpoint sweep, deployment outside the training wrapper and target navigation. Keeping a fall in the rollout exposed behavior that an automatic reset concealed. Applying the saved normalizer and correcting gravity projection made the standalone controller consistent with training during a turn. The final evaluation retained both the continuous stopping distance and whether the G1 stayed upright. [Engineering log](report/archive/report.md) · [Independent CPU replay](results/demo_rerun_cpu/episodes.json)
 
 ## Pipeline
 
@@ -68,7 +71,7 @@ velocity command is in the robot's heading frame.
 
 ## Results
 
-The claims-check script (part of the non-public code) recomputes every number in this
+The original claims-check script (part of the non-public code) recomputed the values in the November
 README, in [`report/archive/report.md`](report/archive/report.md) and in [`media/README.md`](media/README.md)
 from the result files (checkpoint pickles read without JAX, metrics JSONL, rollout JSON, cognition
 JSON, MP4/GIF frame counts, the CPU re-measurements) and exits non-zero on any mismatch. A second
@@ -151,7 +154,7 @@ Details and licences: [`docs/third_party.md`](docs/third_party.md).
 
 ## Code availability
 
-The source code (PPO walking-policy training and raw-environment evaluation, the Navigator and
+The [public analysis script](report/reproduce_tables.py) reads the saved CPU rollouts and training metrics. The experiment source code (PPO walking-policy training and raw-environment evaluation, the Navigator and
 closed-loop episode runner, seeded scene generation, and the evaluation / claims-check scripts)
 and the trained checkpoints are not publicly released. Research access may be considered upon
 reasonable request (please open an issue in this repository). Every number in the earlier technical
