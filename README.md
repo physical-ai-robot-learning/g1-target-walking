@@ -1,6 +1,6 @@
 # Walking to a named object on the Unitree G1
 
-I trained a velocity-conditioned walking policy in MuJoCo/MJX, then coupled it to a navigator that turns, approaches a target and stops. In CPU replays of three seeded scenes, the humanoid stopped upright **0.39, 0.41 and 0.54 m** from the named object. The stopping radius was 0.55 m. [Technical report (PDF)](report/report_en.pdf) · [Per-scene results](results/demo_rerun_cpu/episodes.json)
+I trained a velocity-conditioned walking policy in MuJoCo/MJX, then coupled it to a navigator that turns, approaches a target and stops. In CPU replays of three seeded scenes, the humanoid stopped upright **0.39, 0.41 and 0.54 m** from the named object. The stopping radius was 0.55 m. [Paper on velocity tracking and upright arrival (PDF)](report/report_en.pdf) · [Per-scene results](results/demo_rerun_cpu/episodes.json)
 
 ![Simulated G1 turning and approaching the orange cylinder, with external and ego views](media/seed0_go-to-the-orange-cylinder.gif)
 
